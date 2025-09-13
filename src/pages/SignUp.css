@@ -1,0 +1,120 @@
+.SignUp {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(to left, #FFFBDE, #FBDB93);
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.Form {
+  max-width: 600px;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  animation: fadeInUp 0.7s ease-in-out;
+}
+
+.Form span {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.Form input,
+.Form select {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.Form input:focus,
+.Form select:focus {
+  border-color: #747bff;
+  outline: none;
+}
+
+.statecity1 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.sentiment-optin label {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.sentiment-optin input {
+  margin-right: 8px;
+}
+
+.Registerbutton {
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background-color: white;
+  color: #747bff;
+  border: 2px solid #747bff;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.Registerbutton:hover {
+  background-color: #747bff;
+  color: white;
+}
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  flex: 1;
+  padding-right: 40px; /* Space for the icon */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  color: #747bff;
+  font-size: 1.1rem;
+}
+
+
+/* Success message */
+.success-message {
+  font-size: 1rem;
+  padding: 0.5rem 0;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .Form {
+    padding: 1.5rem;
+  }
+}

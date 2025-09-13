@@ -1,0 +1,115 @@
+.heroSection {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(to left, #FFFBDE, #FBDB93);
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+  width: 100%;
+  gap: 2rem;
+}
+
+.heroImage {
+  flex: 1;
+  padding: 1rem;
+  max-width: 500px;
+}
+
+.heroImage img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.heroText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  color: black;
+  text-align: center;
+  max-width: 500px;
+}
+
+.heroText h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.heroText p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.heroText button {
+  width: 11rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background: white;
+  border: 2px solid #3b3bff;
+  color: #3b3bff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.heroText button:hover {
+  background: #3b3bff;
+  color: white;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .contentWrapper {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .heroText h1 {
+    font-size: 2.2rem;
+  }
+
+  .heroText p {
+    font-size: 1rem;
+  }
+
+  .heroImage,
+  .heroText {
+    max-width: 100%;
+  }
+
+  .heroText {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroText h1 {
+    font-size: 1.8rem;
+  }
+
+  .heroText p {
+    font-size: 0.95rem;
+  }
+
+  .heroText button {
+    width: 100%;
+  }
+}

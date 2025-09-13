@@ -1,0 +1,25 @@
+.about-section {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.about-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.about-section p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.about-section button {
+  transition: transform 0.3s ease;
+}
+.about-section button:hover {
+  transform: scale(1.05);
+}
+
+.black{
+    color: rgb(219, 216, 216);
+}

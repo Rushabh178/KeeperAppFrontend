@@ -1,0 +1,203 @@
+/* ===== Base styles ===== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    flex-wrap: wrap;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 1;
+    
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo {
+    margin-right: 0.75rem;
+}
+
+.CompanyName {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.left-side {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* ===== Hamburger menu ===== */
+.menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 2rem;
+  height: 1.5rem;
+  cursor: pointer;
+  position: absolute;   /* So it doesn't shift layout */
+  top: 1.5rem;
+  right: 2rem;
+  z-index: 999;
+  padding-bottom: 10px;
+  gap: 0.4rem;
+}
+
+.menu span {
+  display: inline-block;
+  border: 0.18rem solid black;
+  width: 100%;
+  background-color: #333; /* ensure visibility */
+  border-radius: 0.2rem;
+}
+
+
+/* ===== Navigation ===== */
+.right-side {
+    display: flex;
+    flex-grow: 1;
+    justify-content: flex-end;
+}
+
+.right-side ul {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    transition: all 0.3s ease-in-out;
+}
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Toggle button */
+.dropdown-toggle {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 2rem;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 0.4rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  z-index: 1000;
+  min-width: 120px;
+}
+
+/* Dropdown items */
+.dropdown-menu li {
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+}
+
+.dropdown-menu li:hover {
+  background-color: #f0f0f0;
+}
+
+/* Sign out button */
+.signout-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+}
+
+
+.right-side ul li a {
+    text-decoration: none;
+    color: #747bff;
+    font-weight: 500;
+}
+
+.right-side ul li a:hover {
+    color: black;
+    text-decoration: underline;
+}
+.CompanyName :hover {
+  text-decoration: underline; 
+}
+/* ===== Responsive styles ===== */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .menu {
+        display: flex;
+    }
+
+    .right-side {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .right-side ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #fff;
+        margin-top: 1rem;
+        padding: 1rem 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .right-side ul.open {
+        display: flex;
+    }
+
+    .right-side ul li {
+        width: 100%;
+        text-align: center;
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid #ccc; 
+        width: 70%;
+    }
+
+    .CompanyName {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .CompanyName {
+        font-size: 1rem;
+    }
+
+    .right-side ul {
+        gap: 0.5rem;
+    }
+
+    .right-side ul li {
+        text-align: center;
+    }
+}

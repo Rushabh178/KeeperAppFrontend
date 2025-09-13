@@ -1,0 +1,71 @@
+/* 0. Remove default browser styles that cause overflow */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 1. HTML & Body should never overflow or shift */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden; /* prevents horizontal scroll */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  background-color: #ffffff;
+  color: #213547;
+}
+
+/* 2. Remove extra layout styles (commented out ones) */
+body {
+  min-height: 100vh;
+}
+
+/* 3. Standard link style */
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: none;
+}
+a:hover {
+  color: #747bff;
+}
+
+/* 4. Headings */
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* 5. Button Reset */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* 6. Light mode override */
+@media (prefers-color-scheme: dark) {
+  html, body {
+    background-color: #242424;
+    color: rgba(255, 255, 255, 0.87);
+  }
+
+  button {
+    background-color: #1a1a1a;
+  }
+}
