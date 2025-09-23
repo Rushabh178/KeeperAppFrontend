@@ -19,6 +19,8 @@ export default function Sidebar({
     onSelect(id);
   };
 
+  
+
   const groupByDate = (entries) => {
     const groups = { Today: [], Yesterday: [], "Last 7 Days": [], Older: [] };
     const now = new Date();

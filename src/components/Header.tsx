@@ -52,6 +52,7 @@ const Header = () => {
                     <li><a href="#about">About</a></li>
                     <li><NavLink to="videoConf">Video Conference</NavLink></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><NavLink to="/video-conference">Video Conference</NavLink></li>
                     {isAuthenticated ? (
                         <li className="dropdown">
                             <button onClick={() => setDropdownOpen(!dropdownOpen)} className="dropdown-toggle">

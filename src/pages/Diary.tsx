@@ -167,6 +167,8 @@ const handleDelete = async (id) => {
       headers: { Authorization: `Bearer ${token}` },
     });
 
+    console.log("Deleted Entry ID:",id);
+    console.log("Current Entries:",entries);
     // Get fresh entries after delete
     const updatedEntries = entries.filter((entry) => entry.id !== id);
     setEntries(updatedEntries);
