@@ -16,6 +16,7 @@ const VideoConference = () => {
   const handleSubmitForm =  useCallback((e)=>{
     e.preventDefault();
     socket.emit("join_room", {email,room});
+    console.log("Email",email);
     // console.log("Email:", email);
     // console.log("Room Code:", room);
   }, [email, room, socket]);
