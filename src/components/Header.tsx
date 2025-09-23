@@ -50,6 +50,7 @@ const Header = () => {
                     <li><NavLink to="/">Home</NavLink></li>
                     <li><a href="#features">Features</a></li>
                     <li><a href="#about">About</a></li>
+                    <li><NavLink to="videoConf">Video Conference</NavLink></li>
                     <li><a href="#contact">Contact</a></li>
                     {isAuthenticated ? (
                         <li className="dropdown">

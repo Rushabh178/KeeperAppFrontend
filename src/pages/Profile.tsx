@@ -45,13 +45,22 @@ const Profile = () => {
     setProfileImage(file);
   };
 
-  const handleSave = async () => {
+const handleSave = async () => {
   try {
-    await axios.put("http://localhost:8080/user", editedUser, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const formData = new FormData();
+    formData.append("file", profileImage); // Profile Image file
+    formData.append("user", JSON.stringify(editedUser)); // Edited User data as string
+
+    const response = await axios.put(
+      "http://localhost:8080/user/profile", // Assuming the API endpoint is correct
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
     setMessage("Profile updated successfully!");
     setEditable(false);
@@ -61,6 +70,8 @@ const Profile = () => {
     setMessage("Failed to update profile.");
   }
 };
+
+
 
 
   const handleCountryChange = (e) => {
