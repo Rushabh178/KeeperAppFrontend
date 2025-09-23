@@ -17,6 +17,8 @@ const VideoConference = () => {
     e.preventDefault();
     socket.emit("join_room", {email,room});
     console.log("Email",email);
+
+    console.log("New Log Added By Subhash");
     // console.log("Email:", email);
     // console.log("Room Code:", room);
   }, [email, room, socket]);
