@@ -1,0 +1,309 @@
+/* 🌞 Animated Sunny Gradient Background & Sunbeams */
+.otp-page-yellow {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(120deg, #fff9e6 0%, #ffe066 60%, #ffd700 100%);
+  overflow: hidden;
+  position: relative;
+  animation: gradientSpin 12s linear infinite alternate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+@keyframes gradientSpin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 75%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🌟 Bokeh Sunbeam Circles */
+.otp-page-yellow::before, .otp-page-yellow::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+  opacity: 0.22;
+  animation: bokehDance 20s linear infinite;
+}
+.otp-page-yellow::before {
+  width: 640px; height: 640px;
+  left: -160px; top: -160px;
+  background: radial-gradient(circle, #fffde1 50%, #ffe066 90%, transparent 100%);
+  animation-delay: 0s;
+}
+.otp-page-yellow::after {
+  width: 400px; height: 400px;
+  right: -90px; bottom: -90px;
+  background: radial-gradient(circle, #fff7ae 40%, #ffd44d90 80%, transparent 100%);
+  animation-delay: 8s;
+}
+
+@keyframes bokehDance {
+  0%,100% { transform: scale(1) translateY(0);}
+  45% { transform: scale(1.11) translateY(4%);}
+  50% { transform: scale(1.23) translateY(-3%);}
+  85% { transform: scale(1.09) translateY(2%);}
+}
+
+/* 🌞 Floating Sun - Top Right */
+.otp-page-yellow .sunshine-orb {
+  position: absolute;
+  top: 2vw; right: 6vw; z-index: 1;
+  width: 85px; height: 85px; border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 60%, #ffe07a 100%);
+  box-shadow: 0 0 80px 28px #ffe06644, 0 0 158px 80px #ffe06622;
+  filter: blur(1.5px);
+  animation: sunFloat 6s ease-in-out infinite alternate;
+}
+@keyframes sunFloat {
+  0% { transform: translateY(0) scale(1);}
+  48% { transform: translateY(-10px) scale(0.98);}
+  68% { transform: translateY(-8px) scale(1.04);}
+  100% { transform: translateY(-12px) scale(1.06);}
+}
+
+/* 📝 FLOATING CARD */
+.otp-wrapper-yellow {
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 0.7rem;
+}
+.otp-card-yellow {
+  background: rgba(255,255,245,0.97);
+  border-radius: 27px;
+  padding: 2.7rem 2rem;
+  max-width: 410px;
+  width: 98%;
+  text-align: center;
+  box-shadow: 0 6px 32px #ffe06677, 0 2px 4px #ffd44d33;
+  animation: cardFloatUp 6s cubic-bezier(.32,.92,.61,.99) infinite alternate;
+  position: relative; z-index: 2;
+}
+@keyframes cardFloatUp {
+  0% { transform: translateY(0);}
+  40% { transform: translateY(-9px);}
+  75% { transform: translateY(-16px);}
+  100% { transform: translateY(-10px);}
+}
+
+/* ✨ Header Pop-In + Glow */
+.otp-title-yellow {
+  color: #ffbe1d;
+  font-size: 2.3rem; font-weight: 700;
+  margin-bottom: 0.38rem;
+  letter-spacing: 1px;
+  animation: popFloatIn .95s cubic-bezier(.72,-0.1,.47,1.08) both;
+  text-shadow: 0 2px 20px #FFF9CCaa, 0 1px 4px #ffe06666;
+}
+@keyframes popFloatIn {
+  from {opacity:0; transform:translateY(40px) scale(0.82);}
+  to {opacity:1; transform:translateY(0) scale(1);}
+}
+.otp-subtitle-yellow {
+  color: #a08302;
+  font-size: 1.14rem; margin-bottom: 1.21rem;
+  font-family: inherit; letter-spacing: 0.1px;
+  animation: popFloatIn 1.07s 0.22s cubic-bezier(.82,.66,.41,1.10) both;
+  background: linear-gradient(90deg, #fff7ae88, transparent 85%);
+  border-radius: 7px;
+  padding-bottom: 2px;
+}
+
+/* Email input animated focus */
+.otp-input-field-yellow {
+  width: 100%; padding: 1.07rem;
+  border-radius: 10px; border: none; outline: none;
+  background: #fffde1;
+  box-shadow: 0 2px 12px #ffe06626;
+  font-size: 1.07rem;
+  color: #db9300; margin-bottom: 1.12rem;
+  transition: box-shadow .35s, outline .35s;
+  font-family: inherit;
+  letter-spacing: 0.4px;
+}
+.otp-input-field-yellow:focus {
+  box-shadow: 0 0 0 4px #ffe06699, 0 2px 16px #ffe06649;
+  outline: 2px solid #ffe06699;
+}
+
+/* 🎈 OTP CELLS: bounce-in, focus animation, floating */
+.otp-input-yellow {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 1.2rem 0 1.1rem 0;
+  animation: cellsFadeIn 1.12s cubic-bezier(.72,-0.05,.41,1.09) both;
+}
+@keyframes cellsFadeIn {
+  from { opacity: 0; transform: scale(0.7);}
+  to { opacity: 1; transform: scale(1);}
+}
+.otp-input-yellow .MuiOtpInput-TextField {
+  width: 56px !important;
+  height: 56px !important;
+  margin: 0 3px;
+  border-radius: 14px !important;
+  background: #fffbe9 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cellPop 0.35s cubic-bezier(.44,1.85,.44,1.11) both;
+}
+.otp-input-yellow .MuiOtpInput-TextField:nth-child(1) { animation-delay: 0.03s; }
+.otp-input-yellow .MuiOtpInput-TextField:nth-child(2) { animation-delay: 0.1s; }
+.otp-input-yellow .MuiOtpInput-TextField:nth-child(3) { animation-delay: 0.17s; }
+.otp-input-yellow .MuiOtpInput-TextField:nth-child(4) { animation-delay: 0.24s; }
+.otp-input-yellow .MuiOtpInput-TextField:nth-child(5) { animation-delay: 0.31s; }
+.otp-input-yellow .MuiOtpInput-TextField:nth-child(6) { animation-delay: 0.39s; }
+
+@keyframes cellPop {
+  from {opacity:0; transform:scale(0.2) translateY(24px);}
+  to {opacity:1; transform:scale(1.04) translateY(0);}
+}
+.otp-input-yellow input {
+  width: 1.4rem !important;
+  height: 1.4rem !important;
+  background: #fffbe9 !important;
+  border-radius: 14px !important;
+  color: #d09b11 !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  border: 2.2px solid #ffd700 !important;
+  outline: none;
+  box-shadow: 0 0 12px #ffe06647;
+  text-align: center;
+  caret-color: #d09b11 !important;
+  transition: border-color 0.18s, box-shadow 0.22s;
+}
+
+/* Strong focus & typing feedback */
+.otp-input-yellow input:focus {
+  border-color: #ffaa00 !important;
+  box-shadow: 0 0 22px #ffd700bb;
+  background: #fffbe9;
+}
+
+/* 🌻 Button with glowing pulse, smooth lift, happy hover */
+.otp-btn-yellow {
+  margin-top: 1rem;
+  background: linear-gradient(45deg, #ffe066 60%, #ffed94 100%);
+  color: #995c00;
+  border: none;
+  padding: 1.07rem 1.5rem;
+  border-radius: 13px;
+  font-weight: 700;
+  cursor: pointer; width: 100%; max-width: 260px;
+  font-size: 1.09rem;
+  box-shadow: 0 0 19px #ffe06699;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.17s;
+  animation: morningPush 1.2s cubic-bezier(.82,-0.15,.6,1.07) both;
+  position: relative; overflow: hidden;
+}
+@keyframes morningPush {
+  from {opacity:0; transform:translateY(35px) scale(0.8);}
+  to {opacity:1; transform:translateY(0) scale(1);}
+}
+.otp-btn-yellow::after {
+  content: "";
+  display: block;
+  position: absolute; left: 50%; top: 50%;
+  width: 90%; height: 80%;
+  transform: translate(-50%,-50%);
+  border-radius: 15px;
+  opacity: 0.12;
+  background: radial-gradient(circle, #ffe066 30%, #fff9ae00 100%);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 0;
+}
+.otp-btn-yellow:hover, .otp-btn-yellow:focus {
+  background: linear-gradient(50deg, #fff49c, #ffe06688 80%);
+  box-shadow: 0 0 31px #ffd700bb;
+  transform: translateY(-2px) scale(1.04);
+  outline: none;
+  animation: happyPulse 1.13s cubic-bezier(.42,.93,.94,.97) both;
+}
+@keyframes happyPulse {
+  0% { box-shadow: 0 0 22px #ffe066cc; }
+  80% { box-shadow: 0 0 37px #ffd448; }
+  100% { box-shadow: 0 0 29px #ffe066cc; }
+}
+
+/* 💌 Animated message transitions */
+.otp-message-yellow {
+  margin-top: 1.08rem;
+  color: #bd850b;
+  font-size: 1.11em;
+  line-height: 1.67;
+  background: #fff7bf55;
+  border-radius: 8px;
+  display: inline-block;
+  padding: 0.38em 1.1em;
+  animation: msgSlideDown 0.8s cubic-bezier(.82,-0.05,.54,1.12) both;
+}
+@keyframes msgSlideDown {
+  0% { opacity: 0; transform: translateY(-30px);}
+  80% { opacity: 1;}
+  100% { opacity: 1; transform: translateY(0);}
+}
+
+/* Heartwarming poetic message – animated fade-up */
+.poetic-message-yellow {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  color: #d29500;
+  font-style: italic;
+  background: #fff9d166;
+  border-radius: 15px;
+  box-shadow: 0 8px 44px #ffe06655;
+  padding: 1.2rem;
+  animation: shineFadeUp 1.15s cubic-bezier(.7,.31,.45,1.12) both;
+}
+@keyframes shineFadeUp {
+  0% { opacity: 0; transform: translateY(32px) scale(0.96);}
+  80% { opacity: 1;}
+  100% { opacity: 1; transform: translateY(0) scale(1);}
+}
+
+/* 🌈 Animated Sparkles Overlay (optional for magic) */
+.otp-page-yellow .magic-sparkles {
+  pointer-events: none; position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 9;
+}
+.otp-page-yellow .magic-sparkles span {
+  position: absolute; width: 13px; height: 13px; border-radius: 50%;
+  background: radial-gradient(circle, #fff7ae 45%, #ffe066 90%, #ffd44d00 100%);
+  opacity: 0.74; filter: blur(1.2px);
+  animation: sparkleDance 8s linear infinite;
+  pointer-events: none;
+}
+.otp-page-yellow .magic-sparkles span:nth-child(1) { left: 8%; top: 11%; animation-delay: 0.4s;}
+.otp-page-yellow .magic-sparkles span:nth-child(2) { left: 82%; top: 8%; animation-delay: 2.5s;}
+.otp-page-yellow .magic-sparkles span:nth-child(3) { left: 16%; top: 78%; animation-delay: 4.1s;}
+.otp-page-yellow .magic-sparkles span:nth-child(4) { left: 67%; top: 58%; animation-delay: 5.44s;}
+.otp-page-yellow .magic-sparkles span:nth-child(5) { left: 50%; top: 31%; animation-delay: 1.43s;}
+
+@keyframes sparkleDance {
+  0%,100% { transform: scale(1) rotate(0); opacity: 0.7;}
+  60% {transform: scale(1.23) rotate(60deg); opacity:0.98;}
+  80% {transform: scale(1.15) rotate(33deg); opacity:0.70;}
+}
+
+
+/* 📱 RESPONSIVE: for mobile and tablet */
+@media (max-width: 900px) { .sunshine-orb {display: none;} }
+@media (max-width: 768px) {
+  .otp-page-yellow { padding-top: 26px;}
+  .otp-card-yellow {max-width: 97vw;}
+}
+@media (max-width: 500px) {
+  .otp-card-yellow { padding: 1.1rem; border-radius: 12px;}
+  .otp-title-yellow { font-size: 1.09rem;}
+  .poetic-message-yellow { font-size: 0.94rem; padding: 0.66rem;}
+}

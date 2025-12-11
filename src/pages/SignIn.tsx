@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { ToastContainer, toast, Slide, Bounce } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import "./SignIn.css";
 
 const SignIn = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState(null);
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -16,12 +17,31 @@ const SignIn = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(null);
     try {
       await signIn(email, password);
-      navigate(from, { replace: true });
+
+      toast.success('Successfully logged in!', {
+        position: "top-right",
+        autoClose: 1500,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        transition: Slide,
+      });
+
+      setTimeout(() => navigate(from, { replace: true }), 1500);
     } catch (err) {
-      setError(err.message);
+      toast.error(`${err.message}`, {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        transition: Bounce,
+      });
     }
   };
 
@@ -42,7 +62,6 @@ const SignIn = () => {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-
           <div className="password-field">
             <input
               type={showPassword ? "text" : "password"}
@@ -51,20 +70,31 @@ const SignIn = () => {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
-            <span
-              className="toggle-password"
-              onClick={() => setShowPassword((prev) => !prev)}
-            >
+            <span className="toggle-password" onClick={() => setShowPassword(prev => !prev)}>
               {showPassword ? <FaEyeSlash /> : <FaEye />}
             </span>
           </div>
-
-          {error && <p className="error-text">{error}</p>}
-
           <button type="submit">Sign In</button>
         </form>
+        <div className="forgetPassword">
+          <Link to="/forgetPassword">Forget password?</Link>
+        </div>
+        <p>
+          Don't have an account? <Link to="/signup">Sign Up</Link>
+        </p>
 
-        <p>Don't have an account? <Link to={'/signup'}>Sign Up</Link></p>
+        <ToastContainer
+          position="top-right"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick={false}
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+        />
       </div>
     </div>
   );

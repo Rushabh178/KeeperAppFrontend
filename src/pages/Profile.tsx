@@ -1,10 +1,3 @@
-/**
- * Profile Page Component
- * Author: [Your Name]
- * Created: [Date]
- * Description: Displays and allows editing of user profile information
- */
-
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./Profile.css";
@@ -45,34 +38,41 @@ const Profile = () => {
     setProfileImage(file);
   };
 
-const handleSave = async () => {
-  try {
-    const formData = new FormData();
-    formData.append("file", profileImage); // Profile Image file
-    formData.append("user", JSON.stringify(editedUser)); // Edited User data as string
+  const handleSave = async () => {
+    try {
+      const formData = new FormData();
 
-    const response = await axios.put(
-      "http://localhost:8080/user/profile", // Assuming the API endpoint is correct
-      formData,
-      {
-        headers: {
-          "Content-Type": "multipart/form-data",
-          Authorization: `Bearer ${token}`,
-        },
+      // Remove id field to avoid backend deserialization issues
+      const { id, ...userWithoutId } = editedUser;
+
+      formData.append("user", JSON.stringify(userWithoutId));
+      if (profileImage) {
+        formData.append("file", profileImage);
       }
-    );
 
-    setMessage("Profile updated successfully!");
-    setEditable(false);
-    fetchUserData();
-  } catch (error) {
-    console.error("Error updating profile:", error);
-    setMessage("Failed to update profile.");
-  }
-};
+      console.log("Sending user data", userWithoutId);
+      console.log("Sending file", profileImage);
 
+      const response = await axios.put(
+        "http://localhost:8080/user/profile",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
-
+      setMessage("Profile updated successfully!");
+      setEditable(false);
+      setProfileImage(null);
+      fetchUserData();
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      setMessage("Failed to update profile.");
+    }
+  };
 
   const handleCountryChange = (e) => {
     const countryCode = e.target.value;
@@ -132,9 +132,7 @@ const handleSave = async () => {
                     className="editable-input"
                   />
                 ) : (
-                  <div className="underline-text">
-                    {editedUser[field.name] || "-"}
-                  </div>
+                  <div className="underline-text">{editedUser[field.name] || "-"}</div>
                 )}
               </div>
             ))}
@@ -149,13 +147,11 @@ const handleSave = async () => {
                   className="editable-input"
                 >
                   <option value="">Select Country</option>
-                  {Object.entries(country_and_states.country).map(
-                    ([code, name]) => (
-                      <option key={code} value={code}>
-                        {name}
-                      </option>
-                    )
-                  )}
+                  {Object.entries(country_and_states.country).map(([code, name]) => (
+                    <option key={code} value={code}>
+                      {name}
+                    </option>
+                  ))}
                 </select>
               ) : (
                 <div className="underline-text">
@@ -176,13 +172,11 @@ const handleSave = async () => {
                 >
                   <option value="">Select State</option>
                   {editedUser.country &&
-                    country_and_states.states[editedUser.country]?.map(
-                      (state) => (
-                        <option key={state.code} value={state.code}>
-                          {state.name}
-                        </option>
-                      )
-                    )}
+                    country_and_states.states[editedUser.country]?.map((state) => (
+                      <option key={state.code} value={state.code}>
+                        {state.name}
+                      </option>
+                    ))}
                 </select>
               ) : (
                 <div className="underline-text">

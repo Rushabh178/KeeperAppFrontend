@@ -1,0 +1,27 @@
+.image-card {
+  transition: transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.image-card:hover {
+  transform: scale(1.02);
+}
+
+/* Truncate long description */
+.card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Number of lines to show */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive "Dynamic Island" look on mobile */
+@media (max-width: 600px) {
+  .image-card {
+    width: 90vw;
+    max-width: 350px;
+    margin: 10px auto;
+    border-radius: 25px;
+  }
+}

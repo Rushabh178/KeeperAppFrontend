@@ -10,23 +10,27 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@cloudinary/react": "^1.14.3",
+    "@cloudinary/url-gen": "^1.22.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^7.3.2",
     "aos": "^2.3.4",
     "axios": "^1.8.4",
     "body-parser": "^2.2.0",
     "bootstrap": "^5.3.6",
     "cloudinary": "^2.7.0",
     "express": "^5.1.0",
+    "framer-motion": "^12.23.22",
+    "mui-one-time-password-input": "^5.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-icons": "^5.5.0",
     "react-pageflip": "^2.0.3",
-<<<<<<< HEAD
     "react-player": "^3.3.2",
     "react-router-dom": "^7.5.0",
-=======
-    "react-router-dom": "^7.5.0",
+    "react-toastify": "^11.0.5",
     "socket.io": "^4.8.1",
->>>>>>> 50c071c825e699e6dfdfcf4432367489fb2f735c
     "socket.io-client": "^4.8.1"
   },
   "devDependencies": {
